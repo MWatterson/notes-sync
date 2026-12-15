@@ -1,0 +1,896 @@
+{
+  "observatory": {
+    "subjectSelector": [
+      "rex-ingress-slot01",
+      "rex-ingress-slot02",
+      "rex-ingress-slot03",
+      "rex-ingress-slot04",
+      "rex-ingress-slot05",
+      "rex-ingress-slot06",
+      "rex-ingress-slot09",
+      "rex-ingress-slot10",
+      "rex-ingress-slot11"
+    ],
+    "probeURL": "https://cp.cloudflare.com/generate_204",
+    "probeInterval": "60s",
+    "enableConcurrency": true
+  },
+  "routing": {
+    "balancers": [
+      {
+        "fallbackTag": "block",
+        "selector": [
+          "rex-ingress-slot01",
+          "rex-ingress-slot02",
+          "rex-ingress-slot03",
+          "rex-ingress-slot04",
+          "rex-ingress-slot05",
+          "rex-ingress-slot06",
+          "rex-ingress-slot09",
+          "rex-ingress-slot10",
+          "rex-ingress-slot11"
+        ],
+        "tag": "rex-ingress",
+        "strategy": {
+          "type": "leastPing"
+        }
+      }
+    ],
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "port": "443",
+        "balancerTag": "rex-ingress",
+        "domain": [
+          "full:speed.cloudflare.com",
+          "full:api.ipify.org"
+        ],
+        "type": "field",
+        "network": "tcp"
+      },
+      {
+        "protocol": [
+          "bittorrent"
+        ],
+        "type": "field",
+        "outboundTag": "block"
+      },
+      {
+        "port": "1,25,1900,22222,22224,33470,8886,6881,51413",
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      {
+        "domain": [
+          "domain:adriver.ru",
+          "domain:ads.betweendigital.com",
+          "domain:ads.vungle.com",
+          "domain:aliyuncs.com",
+          "domain:analytics.us.tiktok.com",
+          "domain:api.joinmassive.com",
+          "domain:api.mixpanel.com",
+          "domain:api2.amplitude.com",
+          "domain:app-analytics-services.com",
+          "domain:app-measurement.com",
+          "domain:applovin.com",
+          "domain:appmetrica.yandex.net",
+          "domain:apptracer.ru",
+          "domain:avistaz.to",
+          "domain:browser-intake-datadoghq.com",
+          "domain:dsp-api.moloco.com",
+          "domain:earn.fm",
+          "domain:f.pie.org",
+          "domain:firebase-settings.crashlytics.com",
+          "domain:holadns.com",
+          "domain:inmobi.com",
+          "domain:kzhi.tech",
+          "domain:maticooads.com",
+          "domain:mindbox.ru",
+          "domain:nlog.instajob.ai",
+          "domain:oci.oraclecloud.com",
+          "domain:pangle.io",
+          "domain:pbx.roistat.com",
+          "domain:pbx1.roistat.com",
+          "domain:proxyb.site",
+          "domain:shalltry.com",
+          "domain:singular.net",
+          "domain:startup.mobile.yandex.net",
+          "domain:t.sports.ru",
+          "domain:telemetry.mozilla.org",
+          "domain:togothermany.com",
+          "domain:trk.pinterest.com",
+          "domain:udqrh6.ru",
+          "domain:unityads.unity3d.com",
+          "domain:uxzw.club",
+          "domain:wavemaximum.com",
+          "domain:yektanet.com",
+          "beacon.taboola.com",
+          "domain:pixellog.io",
+          "domain:icmp0.ru",
+          "regexp:(^|\\.)adjust\\.(io|ru|com|world|net.in)$",
+          "regexp:^brodownload[0-9a-z]*\\.(com|cc|net)$",
+          "regexp:^browork[0-9]*er[0-9a-z]*\\.(com|cc|net)$",
+          "regexp:^ym[a-z0-9]{8}\\.ru$",
+          "domain:2cv7ph1o.com",
+          "domain:dvnoss97.com",
+          "domain:eqie6ss7.com",
+          "domain:jwgwnwft.com",
+          "domain:nkp7febr.com",
+          "domain:pm0xnc1k.com",
+          "domain:r05hp3wj.com",
+          "domain:s91n1gq7.com",
+          "domain:soqbzbbb.com",
+          "domain:fu3xfhvf.com"
+        ],
+        "type": "field",
+        "outboundTag": "block"
+      },
+      {
+        "domain": [
+          "domain:earn.fm",
+          "domain:hexsdk.com",
+          "domain:honeygain.com",
+          "domain:ipidea.io",
+          "domain:ipidea.net",
+          "domain:packetsdk.com",
+          "domain:packetsdk.io",
+          "domain:packetsdk.net",
+          "domain:packetsdk.xyz",
+          "domain:packetstream.net",
+          "domain:safeliner.tech",
+          "domain:sage-observability.tech",
+          "regexp:^hitcrypt\\.",
+          "regexp:^hit\\.[a-z0-9]{4,8}\\.",
+          "domain:smartmailcloud.com",
+          "sdkconfig.ad.intl.xiaomi.com",
+          "domain:kickoffo.site",
+          "domain:parrot-flow.com",
+          "domain:inner-active.mobi",
+          "regexp:^[a-z]{2}[0-9]{1,4}\\.(cdnnetwork|rapidcdn|cdnexpress|cdnflow|speedycdn|speedstream|quickcache|cachequick|cacheflow|servefaststatic|staticvaultcdn|fastcontent|edgecache|edgeaccelerator|datadistribute|contentboost|streamlineddata|cdnaccelerate|datafrenzy|fastfetch|rapidstaticserve)\\.[a-z]+$"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      {
+        "domain": [
+          "domain:drweb.com",
+          "domain:drom.ru",
+          "domain:sportmaster.ru",
+          "domain:invitro.ru",
+          "domain:kaspersky-labs.com",
+          "domain:avito.st",
+          "domain:cdn-cian.ru",
+          "domainavito.ru",
+          "domain:24h.tv",
+          "domain:2w.ru",
+          "domain:4c.ru",
+          "domain:5ka.ru",
+          "domain:5post.market",
+          "domain:abr.ru",
+          "domain:afafb.com",
+          "domain:afisha.ru",
+          "domain:agregatoreat.ru",
+          "domain:amediateka.ru",
+          "domain:api-lmn.ru",
+          "domain:appsflyersdk.com",
+          "domain:auchan.ru",
+          "domain:av.ru",
+          "domain:avs.io",
+          "domain:avtovokzaly.ru",
+          "domain:bcs-bank.ru",
+          "domain:bcs.ru",
+          "domain:beeline.ru",
+          "domain:beeline.tv",
+          "domain:blablacar.ru",
+          "domain:bookmate.ru",
+          "domain:boosty.to",
+          "domain:bristol.ru",
+          "domain:broker.ru",
+          "domain:burgerkingrus.ru",
+          "domain:capitalt.ru",
+          "domain:cardsmobile.ru",
+          "domain:castarsdk.com",
+          "domain:cbr.ru",
+          "domain:cdek.ru",
+          "domain:cdn-tinkoff.ru",
+          "domain:cdn-vk.ru",
+          "domain:chizhik.club",
+          "domain:cian.ru",
+          "domain:cikrf.ru",
+          "domain:citydrive.ru",
+          "domain:cplsb.ru",
+          "domain:custody.ru",
+          "domain:data-tscbank.ru",
+          "domain:dbankcloud.ru",
+          "domain:dbo-dengi.online",
+          "domain:deltacredit.ru",
+          "domain:depository.ru",
+          "domain:detmir.ru",
+          "domain:dixy.ru",
+          "domain:dler.org",
+          "domain:dns-shop.ru",
+          "domain:dolyame.ru",
+          "domain:domonap.ru",
+          "domain:donationalerts.com",
+          "domain:dostaevsky.ru",
+          "domain:dzen.ru",
+          "domain:e5.ru",
+          "domain:eaptechka.online",
+          "domain:eapteka.ru",
+          "domain:earnapp.com",
+          "domain:earnsdk.io",
+          "domain:ebs.ru",
+          "domain:edu.ru",
+          "domain:electronicsignature.ru",
+          "domain:emias.info",
+          "domain:enterly.ru",
+          "domain:era-invest.ru",
+          "domain:etna.ai",
+          "domain:etradebook.ru",
+          "domain:fivepost.ru",
+          "domain:fix-price.com",
+          "domain:gainstech.ru",
+          "domain:geobasket.ru",
+          "domain:getsynapse.io",
+          "domain:gorodpay.ru",
+          "domain:gosdolgi.ru",
+          "domain:goskey.ru",
+          "domain:gosuslugi.ru",
+          "domain:gov.ru",
+          "domain:government.ru",
+          "domain:gpb.ru",
+          "domain:grfc.ru",
+          "domain:gu-st.ru",
+          "domain:hexsdk.com",
+          "domain:hola.org",
+          "domain:honeygain.com",
+          "domain:imgsmail.ru",
+          "domain:inappstory.ru",
+          "domain:instajob.ai",
+          "domain:ipidea.io",
+          "domain:ipidea.net",
+          "domain:ipify.org",
+          "domain:ipinfo.io",
+          "domain:ivi.ru",
+          "domain:jfn.su",
+          "domain:juicyscore.com",
+          "domain:kaspersky.com",
+          "domain:kinopoisk.ru",
+          "domain:kinorium.com",
+          "domain:kion.ru",
+          "domain:koshelek.app",
+          "domain:krasnoeibeloe.ru",
+          "domain:kremlin.ru",
+          "domain:kuper.ru",
+          "domain:lemanapro.ru",
+          "domain:lencr.org",
+          "domain:lifestyle-tec.ru",
+          "domain:magnit.ru",
+          "domain:mail.ru",
+          "domain:malotogo.ru",
+          "domain:max-tcs.ru",
+          "domain:max.ru",
+          "domain:megafon.ru",
+          "domain:megamarket.ru",
+          "domain:megamarket.tech",
+          "domain:memealerts.com",
+          "domain:meteum.ai",
+          "domain:metro-cc.ru",
+          "domain:mfk-t-finance.ru",
+          "domain:mgfoms.ru",
+          "domain:mkb.ru",
+          "domain:mos.ru",
+          "domain:mosreg.ru",
+          "domain:mp.world",
+          "domain:mradx.net",
+          "domain:mts.ru",
+          "domain:mtsdengi.ru",
+          "domain:mvk.com",
+          "domain:mwscdn.ru",
+          "domain:my-manager-account.com",
+          "domain:my-tbank.ru",
+          "domain:myapelsin.ru",
+          "domain:mycdn.me",
+          "domain:myspar.ru",
+          "domain:nalog.ru",
+          "domain:naydex.net",
+          "domain:neon.click",
+          "domain:network-lc.ru",
+          "domain:nnm-club.cc",
+          "domain:nnm-club.info",
+          "domain:nspk.ru",
+          "domain:ocourier.ru",
+          "domain:ok.ru",
+          "domain:okcdn.ru",
+          "domain:okolo.app",
+          "domain:oneme.ru",
+          "domain:onlyjobs.ru",
+          "domain:opentrackr.org",
+          "domain:ostrovok.ru",
+          "domain:otello.ru",
+          "domain:packetsdk.com",
+          "domain:packetsdk.io",
+          "domain:packetsdk.net",
+          "domain:packetsdk.xyz",
+          "domain:packetstream.net",
+          "domain:pawns.app",
+          "domain:payment.ru",
+          "domain:peer2profit.com",
+          "domain:phoenix-ca.ru",
+          "domain:plamit.ru",
+          "domain:platform.dbankcloud.ru",
+          "domain:pochta.ru",
+          "domain:pochtabank.ru",
+          "domain:premier.one",
+          "domain:private-banking.ru",
+          "domain:prodcontest.com",
+          "domain:psk",
+          "domain:reg.ru",
+          "domain:restream-media.net",
+          "domain:rnd.ru",
+          "domain:rostaxi.org",
+          "domain:rrtp.ru",
+          "domain:rshb.ru",
+          "domain:rtbcdn.ru",
+          "domain:rtrm.pro",
+          "domain:rts-tender.ru",
+          "domain:russianpost.ru",
+          "domain:russoutdoor.ru",
+          "domain:rustore.ru",
+          "domain:safeliner.tech",
+          "domain:sage-observability.tech",
+          "domain:samokat.ru",
+          "domain:sbrf.ru",
+          "domain:servicecdn.ru",
+          "domain:sgcheck.ru",
+          "domain:smartmailcloud.com",
+          "domain:smotreshka.tv",
+          "domain:spb.ru",
+          "domain:sputnik.ru",
+          "domain:start.ru",
+          "domain:t.finance",
+          "domain:tamtam.chat",
+          "domain:tb-esim.ru",
+          "domain:tbank-online.com",
+          "domain:tbank.ru",
+          "domain:tconf.ru",
+          "domain:tcsbank.ru",
+          "domain:telega.info",
+          "domain:telega.me",
+          "domain:tiktokpangle.us",
+          "domain:time-messenger.ru",
+          "domain:tinkoff.ru",
+          "domain:tmiaf.ru",
+          "domain:tpension.ru",
+          "domain:travel-tec.ru",
+          "domain:trbcdn.net",
+          "domain:turbopages.org",
+          "domain:tutu.ru",
+          "domain:tvigle.ru",
+          "domain:userapi.com",
+          "domain:uxfeedback.ru",
+          "domain:vamzakaz.ru",
+          "domain:viju.ru",
+          "domain:vk.ru",
+          "domain:vkusnoitochka.ru",
+          "domain:vkusvill.ru",
+          "domain:vsemrabota.ru",
+          "domain:vtb.ru",
+          "domain:vungle.com",
+          "domain:warehouse.domains",
+          "domain:winelab.ru",
+          "domain:wink.ru",
+          "domain:wsoft.ru",
+          "domain:xbtrutor.com",
+          "domain:ya.ru",
+          "domain:yadro.ru",
+          "domain:yads.tech",
+          "domain:yandex",
+          "domain:yandex.ru",
+          "domain:yccdn.ru",
+          "domain:youla-web-static.mrgcdn.ru",
+          "domain:zoon.ru",
+          "domain:taximaxim.ru",
+          "domain:postxbot.ru",
+          "regexp:(^|\\.)2gis\\.(ae|am|az|by|com|com.cy|cz|ge|kg|kz|ru|tj|ua|uz)$",
+          "regexp:(^|\\.)alfa[a-z0-9-]*\\.(oavdo.amc|ru|st)$",
+          "regexp:(^|\\.)atomyze\\.(ru|tech)$",
+          "regexp:(^|\\.)aviasales\\.(com|ru)$",
+          "regexp:(^|\\.)avito\\.(ru|st)$",
+          "regexp:(^|\\.)dbankcdn\\.(ru|com|asia)$",
+          "regexp:(^|\\.)dbankcloud\\.(ru|com|asia)$",
+          "regexp:(^|\\.)dodo[a-z0-9-]*\\.(com|io|net|ru)$",
+          "regexp:(^|\\.)dzen[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)edna\\.(ru|id)$",
+          "regexp:(^|\\.)gazprombank\\.(com|investments|ru)$",
+          "regexp:(^|\\.)it-[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)jivo[a-z0-9-]*\\.(chat|co.in|co.za|com|com.br|com.co|com.pe|com.tr|de|es|ng|ru)$",
+          "regexp:(^|\\.)lenta\\.(com|tech)$",
+          "regexp:(^|\\.)litres\\.(ru|io)$",
+          "regexp:(^|\\.)mileonair\\.(ru|com)$",
+          "regexp:(^|\\.)mosmetro\\.(ru|tech)$",
+          "regexp:(^|\\.)o3[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)okko\\.(sport|tv)$",
+          "regexp:(^|\\.)ozon[a-z0-9-]*\\.(by|com|pro|ru)$",
+          "regexp:(^|\\.)ozon\\.(by|com|dev|express|kz|li|ru|tech|tm|travel)$",
+          "regexp:(^|\\.)ozonru\\.(co.il|com|eu|me)$",
+          "regexp:(^|\\.)p(ay|lati)ecom\\.(ru)$",
+          "regexp:(^|\\.)perekrestok\\.(com|ru)$",
+          "regexp:(^|\\.)psb[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)rb(collect|credit)\\.(ru)$",
+          "regexp:(^|\\.)rosban[a-z0-9-]*\\.(com|ru)$",
+          "regexp:(^|\\.)rusfinance[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)rutube[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)rwb[a-z0-9-]*\\.(ru|tech)$",
+          "regexp:(^|\\.)rzd[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)sber[a-z0-9-]*\\.(by|com|pro|ru|tech)$",
+          "regexp:(^|\\.)spasib[a-z0-9-]*\\.(digital|market|ru)$",
+          "regexp:(^|\\.)t-[a-z0-9-]*\\.(by|group|ru|su)$",
+          "regexp:(^|\\.)t-tech\\.(dev|ru|team)$",
+          "regexp:(^|\\.)taxi[a-z0-9-]*\\.(org)$",
+          "regexp:(^|\\.)tink[a-z0-9-]*\\.(ai|com|ru)$",
+          "regexp:(^|\\.)tinsurance[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)tochka[a-z0-9-]*\\.(com)$",
+          "regexp:(^|\\.)vk[^u][a-z0-9-]*\\.(app|com|me|net|ru)$",
+          "regexp:(^|\\.)vk\\.(cc|com|company|design|link|me|ru|team)$",
+          "regexp:(^|\\.)vkuser[a-z0-9-]*\\.(com|net|ru)$",
+          "regexp:(^|\\.)w[aeiou]{0,2}l[a-z0-9-]*\\.(ru)$",
+          "regexp:(^|\\.)wb[a-z0-9-]*\\.(by|net|ru|tech)$",
+          "regexp:(^|\\.)wb\\.(am|kg|kz|ru)$",
+          "regexp:(^|\\.)webvisor\\.(com|org)$",
+          "regexp:(^|\\.)wibes\\.(com|ru)$",
+          "regexp:(^|\\.)wildberries\\.(am|by|co.il|es|eu|ge|kg|kz|lt|ru|tj|tm|uz)$",
+          "regexp:(^|\\.)x5[a-z0-9-]*\\.(net|ru)$",
+          "regexp:(^|\\.)x5\\.(ai|com|digital|group|media|ru|team|tech)$",
+          "regexp:(^|\\.)ya\\.(cc|ru)$",
+          "regexp:(^|\\.)yand[a-z0-9-]*\\.(com|net|org|ru)$",
+          "regexp:(^|\\.)yandex\\.(aero|asia|az|by|cloud|co.il|com|com.am|com.ge|com.ru|com.tr|com.ua|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|mobi|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
+          "regexp:(^|\\.)yang[a-z0-9-]*\\.(com)$",
+          "regexp:(^|\\.)yango\\.(africa|ao|bh|co.il|com|fi|qa|taxi|tech)$",
+          "regexp:(^|\\.)yast[a-z0-9-]*\\.(net|ru)$",
+          "regexp:(^|\\.)zvuk[a-z0-9-]*\\.(com)$",
+          "regexp:^((academy|cloud|cloud-eu|help-ru|help|chat|mcp|bitrix|websocket|feedback)\\.)?roistat\\.com$",
+          "regexp:^hit\\.[a-z0-9]{4,8}\\.",
+          "regexp:^hitcrypt\\.",
+          "regexp:wb\\.(com|ru)$",
+          "regexp:youla\\.(io|ru)$",
+          "domain:potok.cash",
+          "domain:potok.fund"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      {
+        "ip": [
+          "94.242.247.0/24",
+          "88.211.205.0/24"
+        ],
+        "type": "field",
+        "outboundTag": "block"
+      },
+      {
+        "port": "21,22,23,179,445,553,554,1433,5900,3389,465,587",
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      {
+        "domain": [
+          "domain:ru",
+          "full:store.hctraktor.org"
+        ],
+        "type": "field",
+        "outboundTag": "direct"
+      },
+      {
+        "balancerTag": "rex-ingress",
+        "type": "field",
+        "network": "tcp,udp"
+      }
+    ],
+    "domainMatcher": "hybrid"
+  },
+  "log": {
+    "loglevel": "warning"
+  },
+  "outbounds": [
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "90.156.210.97",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot01"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "90.156.210.61",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot02"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "90.156.210.48",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot03"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "90.156.210.42",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot04"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "90.156.210.25",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot05"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "185.104.114.242",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot06"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "92.255.108.211",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot09"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "92.255.108.199",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot10"
+    },
+    {
+      "settings": {
+        "vnext": [
+          {
+            "address": "92.53.115.207",
+            "port": 443,
+            "users": [
+              {
+                "encryption": "none",
+                "id": "0570526d-a051-4b27-858c-91621988eb69",
+                "flow": ""
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": "vless",
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "minVersion": "1.2",
+          "pinnedPeerCertSha256": "084d52e005ed6dd9993694c0f3f333d15bd11b9f9ea6608f7919f05ba9789686",
+          "alpn": [
+            "h2"
+          ],
+          "fingerprint": "unsafe",
+          "maxVersion": "1.2",
+          "serverName": "gateway.rexvpn.su"
+        },
+        "network": "xhttp",
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/1ycknzU-23UN3lx-gDL3Dhyj6SPK7ElZ/",
+          "host": "gateway.rexvpn.su"
+        }
+      },
+      "tag": "rex-ingress-slot11"
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    }
+  ],
+  "meta": {
+    "serverDescription": "Avocado"
+  },
+  "dns": {
+    "servers": [
+      "8.8.8.8",
+      "9.9.9.9"
+    ],
+    "tag": "dns-in",
+    "queryStrategy": "UseIPv4"
+  },
+  "inbounds": [
+    {
+      "settings": {
+        "udp": true,
+        "auth": "noauth"
+      },
+      "protocol": "socks",
+      "port": 10808,
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true
+      },
+      "tag": "socks",
+      "listen": "127.0.0.1"
+    },
+    {
+      "settings": {
+        "allowTransparent": false
+      },
+      "protocol": "http",
+      "port": 10809,
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "enabled": true
+      },
+      "tag": "http",
+      "listen": "127.0.0.1"
+    }
+  ],
+  "remarks": "🇪🇪 A-Link Estonia #2"
+}

@@ -4,5 +4,13 @@ configs/happ/eu-2.json
 configs/happ/eu-3.json
 configs/happ/eu-4.json
 configs/happ/eu-18.json
+configs/happ/estonia-1.json
+configs/happ/estonia-2.json
 vless://cc7936af-ab33-4d8f-b803-564b4b87a21d@194.122.84.97:443?encryption=none&flow=xtls-rprx-vision&type=tcp&headerType=none&security=tls&fp=chrome&sni=fr1.silalink.sbs&alpn=http%2F1.1#%F0%9F%87%AB%F0%9F%87%B7%20A-Link%20France%20%231
+configs/happ/kazakhstan.json
+configs/happ/moldova.json
+configs/happ/netherlands.json
 configs/happ/poland-2.json
+configs/happ/sweden-1.json
+configs/happ/sweden-2.json
+configs/happ/united-kingdom.json
