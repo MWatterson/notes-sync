@@ -3,6 +3,7 @@
 configs/happ/eu-2.json
 configs/happ/eu-3.json
 configs/happ/eu-4.json
+configs/happ/eu-5.json
 configs/happ/eu-18.json
 configs/happ/estonia-1.json
 configs/happ/estonia-2.json

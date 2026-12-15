@@ -844,9 +844,6 @@
       "tag": "direct"
     }
   ],
-  "meta": {
-    "serverDescription": "Avocado"
-  },
   "dns": {
     "servers": [
       "8.8.8.8",
